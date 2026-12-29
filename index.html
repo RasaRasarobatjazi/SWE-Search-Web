@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11101b">
+<meta name="description" content="SWE Search Web — جستجو، کشف، یادگیری">
+<link rel="manifest" href="manifest.json">
+<title>SWE — Search Web</title>
+<style>
+:root{--bg:#0e0d16;--panel:#171624;--panel2:#211f32;--text:#f7f5ff;--muted:#aaa6bd;--purple:#9b5cff;--blue:#4e8dff;--line:#302d43}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 5%,#282044 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:30px;font-weight:900;letter-spacing:-3px;background:linear-gradient(110deg,#fff 15%,#b55cff 48%,#4c9dff 85%);color:transparent;background-clip:text}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.btn{border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:10px 15px}.btn:hover,.tab:hover{border-color:var(--purple)}.primary{background:linear-gradient(110deg,#8b45e8,#426fff);border:0}.hero{text-align:center;padding:clamp(55px,10vh,105px) 0 25px}.hero h1{font-size:clamp(34px,7vw,62px);margin:0 0 10px;letter-spacing:1px}.hero h1 span{background:linear-gradient(100deg,#c17aff,#59a5ff);color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0}
+.searchbox{display:flex;gap:10px;align-items:center;background:#191727;border:1px solid #49405f;border-radius:20px;padding:9px 10px;max-width:740px;margin:26px auto 16px;box-shadow:0 15px 55px #0005}.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px;font-size:16px}.searchbox button{border-radius:14px;padding:12px 18px}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px auto 20px}.tab{border:1px solid var(--line);background:#171624;color:#d9d4e8;border-radius:999px;padding:9px 16px}.tab.active{background:#33234e;border-color:#a56aff;color:#fff}
+.ai-card{max-width:740px;margin:18px auto;background:linear-gradient(120deg,#241a38,#171e36);border:1px solid #514071;border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px}.ai-card p{color:var(--muted);font-size:13px;margin:5px 0 0}.ai-title{font-weight:bold}.ai-icon{font-size:24px}
+.results{max-width:740px;margin:24px auto}.result{border-top:1px solid var(--line);padding:17px 5px}.result h3{margin:0 0 7px;color:#b9a0ff;font-size:18px}.result p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}.hint{text-align:center;color:#77738b;font-size:12px;margin:38px 0}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(420px,100%);background:#191727;border:1px solid #514071;border-radius:22px;padding:22px}.modal h2{margin-top:0}.modal input{width:100%;margin:7px 0 14px;padding:13px;border-radius:12px;border:1px solid var(--line);background:#100f19;color:white}.modal .row{display:flex;gap:8px}.modal .row button{flex:1}.close{float:left}.note{font-size:12px;color:var(--muted);line-height:1.8}
+footer{text-align:center;color:#77738b;font-size:12px;padding:40px 0 20px}
+@media(max-width:600px){.wrap{padding:16px}.hero{padding-top:65px}.searchbox{gap:4px}.searchbox button{padding:11px 13px}.ai-card{align-items:flex-start}.brand small{letter-spacing:1px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">SWE</div><div><strong>SEARCH WEB</strong><small>DISCOVER EVERYTHING</small></div></div>
+  <button class="btn" id="accountBtn">ورود / ثبت‌نام</button>
+</header>
+<main>
+  <section class="hero">
+    <h1><span>SEARCH WEB</span></h1>
+    <p>جستجو کن، کشف کن، یاد بگیر.</p>
+    <form class="searchbox" id="searchForm">
+      <span aria-hidden="true">⌕</span>
+      <input id="query" placeholder="دنبال چه چیزی می‌گردی؟" autocomplete="off" aria-label="عبارت جستجو">
+      <button class="btn primary" type="submit">جستجو</button>
+    </form>
+    <nav class="tabs" aria-label="حالت‌های جستجو">
+      <button class="tab active" data-mode="همه">همه</button>
+      <button class="tab" data-mode="تصاویر">تصاویر</button>
+      <button class="tab" data-mode="ویدئوها">ویدئوها</button>
+      <button class="tab" data-mode="اخبار">اخبار</button>
+      <button class="tab" data-mode="نقشه">نقشه</button>
+      <button class="tab" data-mode="خرید">خرید</button>
+    </nav>
+    <section class="ai-card">
+      <div><div class="ai-title">✦ SWE AI <span style="color:#b88aff">هوش مصنوعی</span></div><p>برای پرسش، یادگیری و خلاصه‌کردن مطالب</p></div>
+      <button class="btn primary" id="aiBtn">گفت‌وگو با هوش مصنوعی</button>
+    </section>
+  </section>
+  <section class="results" id="results" aria-live="polite">
+    <div class="result"><h3>به SWE خوش آمدی</h3><p>عبارت موردنظرت را بنویس و یکی از حالت‌های جستجو را انتخاب کن. این نسخه، نمونه اولیه رابط کاربری است.</p></div>
+  </section>
+</main>
+<footer>SWE · SEARCH WEB · نسخه آزمایشی رابط کاربری</footer>
+</div>
+
+<div class="overlay" id="accountOverlay" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+  <div class="modal">
+    <button class="btn close" id="closeModal" aria-label="بستن">✕</button>
+    <h2 id="accountTitle">حساب کاربری SWE</h2>
+    <p class="note">این بخش در نسخه آزمایشی نمایشی است. برای ورود واقعی باید سامانه امن حساب کاربری راه‌اندازی شود.</p>
+    <label for="email">ایمیل</label><input id="email" type="email" placeholder="name@example.com">
+    <div class="row"><button class="btn primary" id="loginDemo">ادامه</button><button class="btn" id="cancel">انصراف</button></div>
+    <p class="note" id="accountMsg"></p>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);let mode='همه';
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;}));
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#query').value.trim();if(!q){$('#query').focus();return;}$('#results').innerHTML=`<div class="result"><h3>جستجوی «${escapeHtml(q)}» در بخش ${mode}</h3><p>برای نمایش نتایج واقعی، موتور جستجوی SWE باید به یک API جستجو متصل شود. این نسخه فعلاً طراحی و تعاملات اولیه را اجرا می‌کند.</p></div>`;});
+$('#aiBtn').addEventListener('click',()=>{const q=$('#query').value.trim();$('#results').innerHTML=`<div class="result"><h3>✦ SWE AI</h3><p>${q?'درخواست شما: «'+escapeHtml(q)+'»':'برای شروع، سؤال خود را در کادر جستجو بنویسید.'}<br>برای پاسخ‌گویی واقعی، باید سرویس هوش مصنوعی به سایت متصل شود.</p></div>`;});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const overlay=$('#accountOverlay');$('#accountBtn').onclick=()=>overlay.style.display='flex';$('#closeModal').onclick=$('#cancel').onclick=()=>overlay.style.display='none';
+$('#loginDemo').onclick=()=>{$('#accountMsg').textContent='ورود واقعی هنوز فعال نیست؛ این فقط پیش‌نمایش رابط کاربری است.';};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
